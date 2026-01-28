@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addProduct } from "../actions/productActions";
+import "./AddProductForm.css";
 
 function AddProductForm() {
   const [title, setTitle] = useState("");
@@ -22,6 +23,7 @@ function AddProductForm() {
         id: Date.now(),
         title,
         price,
+        image: "https://via.placeholder.com/150"
       })
     );
 
@@ -31,9 +33,10 @@ function AddProductForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="add-form" onSubmit={handleSubmit}>
       <h3>Add Product</h3>
-      {error && <p>{error}</p>}
+
+      {error && <p className="error">{error}</p>}
 
       <input
         placeholder="Product Name"
@@ -47,7 +50,7 @@ function AddProductForm() {
         onChange={e => setPrice(e.target.value)}
       />
 
-      <button>Add</button>
+      <button>Add Product</button>
     </form>
   );
 }

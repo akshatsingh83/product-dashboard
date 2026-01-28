@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../actions/productActions";
+import "./ProductList.css";
 
 function ProductList() {
   const dispatch = useDispatch();
@@ -12,17 +13,25 @@ function ProductList() {
     dispatch(fetchProducts());
   }, [dispatch]);
 
-  if (loading) return <p>Loading products...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <p className="status">Loading products...</p>;
+  if (error) return <p className="status error">Error: {error}</p>;
 
   return (
-    <ul>
-      {allIds.map(id => (
-        <li key={id}>
-          {byId[id].title} — ₹{byId[id].price}
-        </li>
-      ))}
-    </ul>
+    <div className="product-grid">
+      {allIds.map(id => {
+        const product = byId[id];
+        return (
+          <div className="product-card" key={id}>
+            <img
+              src={product.image || "https://via.placeholder.com/150"}
+              alt={product.title}
+            />
+            <h4>{product.title}</h4>
+            <p className="price">₹{product.price}</p>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
